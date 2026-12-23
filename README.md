@@ -67,8 +67,6 @@ lib/
 vercel.json          서버 함수 최대 실행 시간(120초) 설정
 ```
 
-※ `api/plan.js`는 체크리스트를 규칙 기반으로 바꾸면서 더 이상 사용하지 않습니다 (삭제해도 됩니다).
-
 ## AI 동작 방식
 
 - **검증된 정보 안에서만 답변:** `lib/knowledge.js`의 여행 정보(긴급 연락처, 본인인증, 해외 카드, 교통카드, 지도 앱, 공항→시내, 식당, 모바일 결제, 환전, 와이파이) 안에서만 답하도록 지시해 지어낸 정보를 줄였습니다.
@@ -78,30 +76,6 @@ vercel.json          서버 함수 최대 실행 시간(120초) 설정
   - 서버가 바쁘거나(503) 한도에 걸리면(429) 두 모델을 번갈아 최대 약 1분 40초까지 재시도합니다. 화면에는 "1~2분 걸릴 수 있어요" 안내가 표시됩니다.
   - 응답의 `_debug` 항목에 시도별 모델·결과·시간이 기록되어, 브라우저 개발자 도구에서 원인을 확인할 수 있습니다.
 - **AI를 꼭 필요한 곳에만 사용:** 체크리스트처럼 규칙으로 충분한 기능은 AI를 쓰지 않아 항상 즉시 동작합니다.
-
-## 배포 방법 (GitHub → Vercel)
-
-1. GitHub에 새 저장소를 만들고 `api`, `lib`, `public` 폴더와 `package.json`, `vercel.json`, `README.md`, `.gitignore`를 **폴더째** 올립니다.
-2. Vercel → **Add New → Project** → 저장소 Import
-   - Application Preset: **Other**
-   - Build and Output Settings → Output Directory: **`public`**
-   - Environment Variables: Key **`GEMINI_API_KEY`**, Value에 Google AI Studio(https://aistudio.google.com)에서 발급한 키
-3. **Deploy** → 이후 GitHub에서 파일을 고치면 자동으로 다시 배포됩니다.
-4. 환경변수를 추가·변경한 뒤에는 **Deployments → Redeploy**를 해야 적용됩니다.
-
-선택 환경변수: `GEMINI_MODEL`(기본 모델 변경), `GEMINI_FALLBACK_MODEL`(예비 모델 변경)
-
-## 수정할 곳
-
-| 바꾸고 싶은 것 | 파일 |
-|---|---|
-| 화면 문구 | `public/i18n/<언어>.json` (예: `ko.json`) |
-| 디자인 (색, 글자, 여백) | `public/style.css` |
-| 체크리스트 항목·규칙 | `public/firstday.js`의 `basicChecklist()` + 문구 `ck.*` |
-| 자주 쓰는 질문 카드 | `public/help.js`의 `CARDS` + 뜻 `card.*` |
-| 직원 빠른 답 버튼 | `public/common.js`의 `STAFF_REPLIES` + 뜻 `staff.*` |
-| AI가 참고하는 여행 정보 | `lib/knowledge.js` (공식 출처 확인 후 `LAST_CHECKED` 날짜 수정) |
-| 언어 추가 | `public/i18n/<코드>.json` 추가 + `public/common.js`의 `LANGS`에 한 줄 |
 
 ## 개인정보·보안
 
@@ -120,4 +94,4 @@ vercel.json          서버 함수 최대 실행 시간(120초) 설정
 | 화면 번역은 원어민 검수 전 | 언어별 원어민 검수, 외국인 여행자 사용성 테스트 |
 | 일부 브라우저에서 음성 인식 미지원 | 텍스트 입력·빠른 답 버튼 상시 제공 (적용 완료) |
 
-자세한 내용은 `Korea_SOS_PRD.pdf`(제품 요구사항 문서)를 참고하세요.
+자세한 내용은 `Korea_SOS_PRD.pdf`, 'Korea_SOS_PRD.md'(제품 요구사항 문서)를 참고하세요.
