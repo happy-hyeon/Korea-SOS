@@ -58,19 +58,13 @@
         const b = SOS.el("button", null, l.name);
         b.type = "button";
         b.lang = l.code;
-        if (l.code === SOS.lang.code) b.classList.add(SOS.hasLang ? "current" : "suggest");
+        if (l.code === SOS.lang.code) b.classList.add("current");
         b.onclick = () => SOS.setLang(l.code);
         grid.appendChild(b);
       });
-      // First visit: language picker, then emergency numbers.
-      // After choosing: features, then the language list, then emergency numbers.
-      const features = document.getElementById("features");
-      if (!SOS.hasLang) {
-        features.hidden = true;
-      } else {
-        const langs = document.getElementById("langs");
-        langs.parentNode.insertBefore(features, langs);
-      }
+      // Always: features, then the language list, then emergency numbers.
+      const langs = document.getElementById("langs");
+      langs.parentNode.insertBefore(document.getElementById("features"), langs);
     });
   </script>
 </body>

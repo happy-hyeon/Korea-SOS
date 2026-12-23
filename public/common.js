@@ -31,21 +31,10 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch {} },
   };
 
-  function guessLang() {
-    const navs = navigator.languages || [navigator.language || "en"];
-    for (const n of navs) {
-      const low = n.toLowerCase();
-      if (low.startsWith("zh")) return /tw|hk|hant|mo/.test(low) ? "zh-TW" : "zh-CN";
-      const hit = LANGS.find((l) => low.startsWith(l.code));
-      if (hit) return hit.code;
-    }
-    return "en";
-  }
-
   const stored = store.get("sos.lang");
   const isHome = document.body.dataset.page === "home";
-  if (!stored && !isHome) { location.replace("index.html"); return; }
-  const lang = LANGS.find((l) => l.code === (stored || guessLang())) || LANGS[2];
+  // No language chosen yet: start in English; the user can switch any time.
+  const lang = LANGS.find((l) => l.code === stored) || LANGS.find((l) => l.code === "en");
 
   let dict = {}, fallback = {};
 
@@ -110,7 +99,7 @@
     return r.json();
   }
 
-  async function api(path, body, timeoutMs = 45000) {
+  async function api(path, body, timeoutMs = 60000) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), timeoutMs);
     try {
