@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Korea SOS · First-day help for travelers in Korea</title>
+  <meta name="description" content="AI interpreter, quick Korean cards and a first-day plan for foreign travelers in Korea. 11 languages." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="home">
+  <div id="topbar"></div>
+  <main>
+    <section class="hero">
+      <span class="logo">SOS</span>
+      <h1>Korea SOS</h1>
+      <p class="lead" data-i18n="home.tagline"></p>
+    </section>
+
+    <section id="langs">
+      <h2 data-i18n="home.choose"></h2>
+      <div id="langgrid" class="langgrid"></div>
+    </section>
+
+    <section id="features" class="features">
+      <a class="feature" href="firstday.html">
+        <span class="icon">🗓️</span>
+        <span><b data-i18n="home.f3.title"></b><span data-i18n="home.f3.desc"></span></span>
+      </a>
+      <a class="feature" href="help.html">
+        <span class="icon">🆘</span>
+        <span><b data-i18n="home.f2.title"></b><span data-i18n="home.f2.desc"></span></span>
+      </a>
+      <a class="feature" href="interpret.html">
+        <span class="icon">🗣️</span>
+        <span><b data-i18n="home.f1.title"></b><span data-i18n="home.f1.desc"></span></span>
+      </a>
+    </section>
+
+    <section id="emergency">
+      <h2 data-i18n="home.emTitle"></h2>
+      <div class="langgrid emgrid">
+        <a href="tel:112"><strong>112</strong><span data-i18n="em.112"></span></a>
+        <a href="tel:119"><strong>119</strong><span data-i18n="em.119"></span></a>
+        <a href="tel:1330"><strong>1330</strong><span data-i18n="em.1330"></span></a>
+        <a href="tel:1345"><strong>1345</strong><span data-i18n="em.1345"></span></a>
+        <a href="tel:120"><strong>120</strong><span data-i18n="em.120"></span></a>
+        <a href="tel:1339"><strong>1339</strong><span data-i18n="em.1339"></span></a>
+      </div>
+      <p class="hint" data-i18n="em.tap"></p>
+    </section>
+  </main>
+
+  <script src="common.js"></script>
+  <script>
+    SOS.ready.then(() => {
+      const grid = document.getElementById("langgrid");
+      SOS.LANGS.forEach((l) => {
+        const b = SOS.el("button", null, l.name);
+        b.type = "button";
+        b.lang = l.code;
+        if (l.code === SOS.lang.code) b.classList.add(SOS.hasLang ? "current" : "suggest");
+        b.onclick = () => SOS.setLang(l.code);
+        grid.appendChild(b);
+      });
+      // First visit: language picker, then emergency numbers.
+      // After choosing: features, then the language list, then emergency numbers.
+      const features = document.getElementById("features");
+      if (!SOS.hasLang) {
+        features.hidden = true;
+      } else {
+        const langs = document.getElementById("langs");
+        langs.parentNode.insertBefore(features, langs);
+      }
+    });
+  </script>
+</body>
+</html>
