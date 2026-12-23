@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Korea SOS · Travel help for visitors to Korea</title>
+  <meta name="description" content="Travel checklist, quick Korean cards and an AI interpreter for foreign travelers in Korea. 11 languages." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="home">
+  <div id="topbar"></div>
+  <main>
+    <section class="hero">
+      <div class="tiles" aria-hidden="true">
+        <span class="tile blue"><i class="ti ti-credit-card"></i></span>
+        <span class="tile green"><i class="ti ti-train"></i></span>
+        <span class="tile red"><i class="ti ti-message-language"></i></span>
+      </div>
+      <h1 data-i18n="home.tagline"></h1>
+      <p class="lead" data-i18n="home.sub"></p>
+      <div class="ctas">
+        <a class="pillbtn dark" href="help.html"><i class="ti ti-lifebuoy" aria-hidden="true"></i><span data-i18n="home.f2.title"></span></a>
+        <a class="pillbtn" href="interpret.html"><span data-i18n="home.f1.title"></span><i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <a class="feature" href="firstday.html">
+        <span class="step">01</span>
+        <div class="preview blue" aria-hidden="true">
+          <div class="row"><i class="ti ti-circle-check"></i><span class="bar"></span></div>
+          <div class="row"><i class="ti ti-circle-check"></i><span class="bar s"></span></div>
+          <div class="row"><i class="ti ti-circle"></i><span class="bar"></span></div>
+        </div>
+        <b data-i18n="home.f3.title"></b>
+        <span class="desc" data-i18n="home.f3.desc"></span>
+        <span class="more"><i class="ti ti-arrow-right" aria-hidden="true"></i></span>
+      </a>
+      <a class="feature" href="help.html">
+        <span class="step">02</span>
+        <div class="preview green" aria-hidden="true">
+          <span class="ko" lang="ko">애플페이로 결제할 수 있나요?</span>
+          <span class="chipmini" data-i18n="common.showStaff"></span>
+        </div>
+        <b data-i18n="home.f2.title"></b>
+        <span class="desc" data-i18n="home.f2.desc"></span>
+        <span class="more"><i class="ti ti-arrow-right" aria-hidden="true"></i></span>
+      </a>
+      <a class="feature" href="interpret.html">
+        <span class="step">03</span>
+        <div class="preview dark" aria-hidden="true">
+          <span class="ko" lang="ko">교통카드를 사고 싶어요.</span>
+          <span class="sub">I'd like to buy a transit card.</span>
+        </div>
+        <b data-i18n="home.f1.title"></b>
+        <span class="desc" data-i18n="home.f1.desc"></span>
+        <span class="more"><i class="ti ti-arrow-right" aria-hidden="true"></i></span>
+      </a>
+    </section>
+
+    <section id="langs">
+      <h2 data-i18n="home.choose"></h2>
+      <div id="langgrid" class="langgrid"></div>
+    </section>
+
+    <section id="emergency">
+      <h2><span data-i18n="home.emTitle"></span><span class="gray" data-i18n="em.tap"></span></h2>
+      <div class="emgrid">
+        <a href="tel:112"><strong>112<i class="ti ti-phone" aria-hidden="true"></i></strong><span data-i18n="em.112"></span></a>
+        <a href="tel:119"><strong>119<i class="ti ti-phone" aria-hidden="true"></i></strong><span data-i18n="em.119"></span></a>
+        <a href="tel:1330"><strong>1330<i class="ti ti-phone" aria-hidden="true"></i></strong><span data-i18n="em.1330"></span></a>
+        <a href="tel:1345"><strong>1345<i class="ti ti-phone" aria-hidden="true"></i></strong><span data-i18n="em.1345"></span></a>
+        <a href="tel:120"><strong>120<i class="ti ti-phone" aria-hidden="true"></i></strong><span data-i18n="em.120"></span></a>
+        <a href="tel:1339"><strong>1339<i class="ti ti-phone" aria-hidden="true"></i></strong><span data-i18n="em.1339"></span></a>
+      </div>
+    </section>
+  </main>
+
+  <script src="common.js"></script>
+  <script>
+    SOS.ready.then(() => {
+      const grid = document.getElementById("langgrid");
+      SOS.LANGS.forEach((l) => {
+        const b = SOS.el("button", null, l.name);
+        b.type = "button";
+        b.lang = l.code;
+        if (l.code === SOS.lang.code) b.classList.add("current");
+        b.onclick = () => SOS.setLang(l.code);
+        grid.appendChild(b);
+      });
+    });
+  </script>
+</body>
+</html>

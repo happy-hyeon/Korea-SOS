@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Travel checklist · Korea SOS</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="firstday">
+  <div id="topbar"></div>
+  <main>
+    <h1 data-i18n="fd.title"></h1>
+    <p class="lead" data-i18n="fd.desc"></p>
+
+    <form id="form">
+      <div class="q"><fieldset>
+        <legend data-i18n="fd.q1"></legend>
+        <div class="opts">
+          <label><input type="radio" name="airport" value="ICN" checked /><span data-i18n="fd.icn"></span></label>
+          <label><input type="radio" name="airport" value="GMP" /><span data-i18n="fd.gmp"></span></label>
+        </div>
+      </fieldset></div>
+
+      <div class="q"><fieldset>
+        <legend data-i18n="fd.q3"></legend>
+        <div class="opts">
+          <label><input type="radio" name="phone" value="sim_number" /><span data-i18n="fd.sim"></span></label>
+          <label><input type="radio" name="phone" value="esim_data" checked /><span data-i18n="fd.esim"></span></label>
+          <label><input type="radio" name="phone" value="roaming" /><span data-i18n="fd.roaming"></span></label>
+          <label><input type="radio" name="phone" value="none" /><span data-i18n="fd.none"></span></label>
+        </div>
+      </fieldset></div>
+
+      <div class="q"><fieldset>
+        <legend data-i18n="fd.q4"></legend>
+        <div class="opts">
+          <label><input type="checkbox" name="pay" value="visa" checked /><span data-i18n="fd.visa"></span></label>
+          <label><input type="checkbox" name="pay" value="other_card" /><span data-i18n="fd.othercard"></span></label>
+          <label><input type="checkbox" name="pay" value="cash" /><span data-i18n="fd.cash"></span></label>
+          <label><input type="checkbox" name="pay" value="apple_pay" /><span data-i18n="fd.applepay"></span></label>
+        </div>
+      </fieldset></div>
+
+      <button type="submit" id="make" class="btn dark" style="width:100%" data-i18n="fd.make"></button>
+    </form>
+
+    <section id="result" hidden>
+      <p id="intro" class="note"></p>
+      <ol id="timeline" class="timeline"></ol>
+      <button type="button" id="again" class="btn ghost" style="width:100%" data-i18n="fd.again"></button>
+    </section>
+    <p id="err" class="msg bot err" hidden></p>
+  </main>
+  <footer class="foot" data-i18n="about.sources"></footer>
+  <script src="common.js"></script>
+  <script src="firstday.js"></script>
+</body>
+</html>
