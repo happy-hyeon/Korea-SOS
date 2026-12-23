@@ -99,7 +99,7 @@
     return r.json();
   }
 
-  async function api(path, body, timeoutMs = 60000) {
+  async function api(path, body, timeoutMs = 115000) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), timeoutMs);
     try {

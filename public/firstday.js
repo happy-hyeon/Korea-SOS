@@ -1,6 +1,6 @@
-// Checklist for a fun trip: 3 questions -> AI checklist in the tourist's language.
-// If the AI can't be reached, a basic checklist is built from the answers,
+// Checklist for a convenient trip: 3 questions -> checklist picked by simple rules,
 // using the translated text in i18n/*.json ("ck.*"), so it is always in the chosen language.
+// To change the items or their order, edit basicChecklist() below and the "ck.*" texts.
 
 // Korean cards that fit a checklist item (Korean text + "card.*" key for its meaning)
 const CK_CARDS = {
@@ -43,8 +43,8 @@ SOS.ready.then(() => {
   const { t, el } = SOS;
   const $ = (id) => document.getElementById(id);
 
-  function render(plan, isBasic) {
-    $("intro").textContent = (isBasic ? "ℹ️ " + t("ck.basic") + " — " : "") + plan.intro;
+  function render(plan) {
+    $("intro").textContent = plan.intro;
     const tl = $("timeline");
     tl.innerHTML = "";
     plan.steps.forEach((s) => {
@@ -65,21 +65,11 @@ SOS.ready.then(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  $("form").onsubmit = async (e) => {
+  // Rule-based: the checklist is built instantly from the answers (no AI call needed).
+  $("form").onsubmit = (e) => {
     e.preventDefault();
     const f = new FormData($("form"));
-    const body = { airport: f.get("airport"), phone: f.get("phone"), pay: f.getAll("pay") };
-    $("make").disabled = true;
-    $("make").textContent = t("fd.making");
-    try {
-      const plan = await SOS.api("/api/plan", body, 60000);
-      if (!plan.steps || !plan.steps.length) throw new Error("empty");
-      render(plan, false);
-    } catch {
-      render(basicChecklist(body), true);
-    }
-    $("make").disabled = false;
-    $("make").textContent = t("fd.make");
+    render(basicChecklist({ airport: f.get("airport"), phone: f.get("phone"), pay: f.getAll("pay") }));
   };
 
   $("again").onclick = () => {
