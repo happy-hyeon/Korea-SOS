@@ -1,56 +1,123 @@
-# Korea SOS — 외국인 관광객 첫날 도우미
+# Korea SOS
 
-**목표:** 한국 도착 첫날, 말이 안 통해도 막히지 않는다.
+**한국어를 못해도, 한국에서 편하게 여행하기**
 
-## 페이지
-| 파일 | 내용 |
+외국인 관광객이 한국 여행 중 겪는 문제(한국 휴대폰 본인인증, 해외 카드 결제 거절, 교통카드 충전, 길 찾기, 언어 장벽)를
+**사전 준비 → 스스로 해결 → 사람과 연결** 순서로 돕는 다국어 모바일 웹 서비스입니다.
+
+- 배포 주소: https://korea-sos.vercel.app
+- 지원 언어(11개): 简体中文 · 日本語 · English · 繁體中文 · Tiếng Việt · ไทย · Bahasa Indonesia · Bahasa Melayu · Русский · Español · 한국어
+
+---
+
+> ### ⚠️ 현재 AI 기능 확인 불가 안내
+> 이 서비스는 비용 없이 운영하기 위해 **Google Gemini API 무료 등급**을 사용합니다.
+> 개발·테스트 과정에서 **무료 사용량을 모두 소진**하여, 현재는 AI 기능(AI 도우미 채팅, AI 요약 통역, 빈칸 카드 문장 만들기)의
+> 실제 응답을 확인할 수 없습니다. AI 요청 시 "연결에 문제가 있어요" 안내가 표시될 수 있습니다.
+>
+> - **AI 없이 정상 동작하는 기능:** 홈, 언어 변경, 긴급 전화번호, 체크리스트 전체, 자주 쓰는 질문 카드 17개, 직원에게 보여주는 한국어 화면·음성 읽기, 직원 빠른 답 버튼, 서비스 소개
+> - **채팅의 빠른 질문 4개**는 AI 연결이 안 돼도 미리 준비한 예시 답변("sample answer" 표시)을 보여줍니다.
+> - 무료 사용량은 Google 정책에 따라 **일정 시간이 지나면 다시 채워지며**, 그 후 AI 기능이 다시 동작합니다.
+> - 배포 후 실제 테스트에서는 AI가 정상 응답하는 것을 확인했습니다 (gemini-3.6-flash 기준 평균 약 7초).
+
+---
+
+## 주요 기능
+
+| 페이지 | 기능 | AI 사용 |
+|---|---|---|
+| `index.html` 홈 | 서비스 소개 문구, 기능 3개(체크리스트 → 막혔어요 → AI 요약 통역), 언어 선택, 긴급 전화번호 6개(누르면 바로 전화) | ✕ |
+| `firstday.html` 편리한 여행을 위한 체크리스트 확인 | 질문 3개(도착 공항, 전화·데이터, 결제 수단) → 답변에 맞는 체크리스트를 **규칙 기반으로 즉시** 표시, 항목별 한국어 카드 | ✕ |
+| `help.html` 막혔어요 | 자주 쓰는 질문 카드 17개(결제, 교통·길 찾기, 전화·예약, 식당, 도움) → 직원에게 큰 한국어로 보여주기 / AI 도우미 채팅 → 해결 안 되면 통역으로 이동 | 채팅·빈칸 카드만 |
+| `interpret.html` AI 요약 통역 | 내 언어로 입력(텍스트·음성) → 짧고 정중한 한국어 요약 + 뜻 확인 → 직원용 전체 화면 → 직원 답(음성·텍스트·빠른 답 버튼) → 내 언어로 번역 + 할 일 목록 | ○ |
+| `about.html` 서비스 소개 | 목표, 해결하는 문제, 사용 방법, 개인정보 안내, 정보 출처 안내 | ✕ |
+
+- 첫 방문 시 **영어**로 표시되며, 상단 🌐 메뉴나 홈의 언어 버튼으로 언제든 바꿀 수 있습니다. 선택한 언어는 브라우저에 저장됩니다.
+- 긴급 전화번호: 112 경찰 · 119 화재·구급 · 1330 관광통역안내(24시간) · 1345 외국인종합안내 · 120 서울 다산콜센터 · 1339 질병관리청
+
+## 기술 스택
+
+| 영역 | 사용 기술 |
 |---|---|
-| `index.html` | 홈: 언어 선택(10개) + 서비스 한 줄 설명 + 기능 3개 |
-| `interpret.html` | 🗣️ AI 요약 통역: 내 언어(음성/텍스트) → 한국어 요약 → 직원에게 전체 화면 → 직원 답(음성/텍스트/빠른 답) → 내 언어로 번역 + 할 일 + 한국어 고유명사 |
-| `help.html` | 🆘 막혔어요: 자주 쓰는 질문 카드 17개(5개 분류, 빈칸 카드) + AI 도우미 채팅 → 안 되면 통역 페이지로 |
-| `firstday.html` | 🗓️ 첫날 순서: 질문 4개 → 내 언어로 된 타임라인 |
-| `about.html` | ℹ️ 서비스 소개 |
-
-언어: 简体中文 · 日本語 · English · 繁體中文 · Tiếng Việt · ไทย · Bahasa Indonesia · Bahasa Melayu · Русский · Español
+| 화면 | HTML, CSS, 순수 JavaScript (빌드 과정 없음) |
+| 다국어 | 언어별 JSON 파일 11개 (`public/i18n/`) |
+| 서버 | Vercel 서버리스 함수 (Node.js) — API 키는 서버에만 보관 |
+| AI | Google Gemini API 무료 등급 (기본 `gemini-3.6-flash`, 예비 `gemini-3.8-flash`) |
+| 음성 | 브라우저 내장 Web Speech API (음성 인식·읽기) |
+| 배포 | GitHub → Vercel 자동 배포 |
 
 ## 폴더 구조
+
 ```
-public/            화면 (Vercel이 그대로 서비스)
-  common.js        공용: 언어, 상단 바, API 호출, 음성 입력, 직원용 전체 화면 카드
-  i18n/*.json      언어별 화면 글자 (en.json이 기준, 키는 모두 같음)
-api/               Vercel 서버리스 함수 (Gemini API 호출, API 키는 여기서만 사용)
-  chat.js  interpret.js  plan.js
+public/              화면 (Vercel이 그대로 제공)
+  index.html         홈
+  firstday.html/js   체크리스트 (규칙 기반, AI 미사용)
+  help.html/js       막혔어요 (질문 카드 + AI 도우미 채팅)
+  interpret.html/js  AI 요약 통역
+  about.html         서비스 소개
+  common.js          공용: 언어, 상단 바, API 호출, 음성, 직원용 전체 화면
+  style.css          디자인
+  i18n/*.json        언어별 화면 문구 (11개, 키 동일)
+api/                 Vercel 서버리스 함수 (Gemini 호출)
+  chat.js            AI 도우미 채팅
+  interpret.js       통역 (사용자 → 한국어 / 직원 → 사용자)
 lib/
-  ai.js            Gemini 호출 공용 코드 (모델, JSON 출력 형식, 한도 초과 시 두 번째 모델로 재시도)
-  knowledge.js     팀이 검증한 여행 정보 — AI는 이 안에서만 답함
+  ai.js              Gemini 호출 공용 코드 (JSON 형식 고정, 재시도, 시간 제한)
+  knowledge.js       검증한 여행 정보 — AI는 이 안에서만 답함
+vercel.json          서버 함수 최대 실행 시간(120초) 설정
 ```
 
-## 배포 (GitHub → Vercel)
-1. GitHub에서 새 저장소 생성 → **uploading an existing file** → 이 폴더의 `api`, `lib`, `public` 폴더와 `package.json`, `README.md`를 끌어다 놓고 Commit
-2. https://vercel.com → **Add New → Project** → 저장소 Import (Framework Preset: **Other**, 나머지 기본값)
-3. **Environment Variables**에 `GEMINI_API_KEY` 추가 (Google AI Studio → Get API key, 결제 정보 등록 없이 무료 등급) → **Deploy**
-4. 배포 주소에서 확인: 통역 1회, 채팅 1회, 첫날 순서 1회
-   - 페이지가 404면: Project Settings → Build & Output → Output Directory를 `public`으로 지정 후 Redeploy
-   - 답변 오류가 나면: Vercel → Deployments → 최신 배포 → Logs에서 `Gemini ...` 줄 확인
-   - 이후 GitHub에서 파일을 고치면 Vercel이 자동으로 다시 배포해요.
+※ `api/plan.js`는 체크리스트를 규칙 기반으로 바꾸면서 더 이상 사용하지 않습니다 (삭제해도 됩니다).
 
-모델 (선택): 기본 `gemini-3.8-flash`, 한도 초과(429) 시 `gemini-3.6-flash`로 재시도. 바꾸려면 환경변수 `GEMINI_MODEL`, `GEMINI_FALLBACK_MODEL`
+## AI 동작 방식
 
-### 무료 등급 주의
-- 분당·하루 요청 수 제한이 있어요 (AI Studio에서 확인). 시연 직전에 테스트를 너무 많이 하지 마세요.
-- 무료 등급에서는 입력 내용이 Google 제품 개선에 사용될 수 있어요. 개인정보는 입력하지 않도록 안내하세요.
+- **검증된 정보 안에서만 답변:** `lib/knowledge.js`의 여행 정보(긴급 연락처, 본인인증, 해외 카드, 교통카드, 지도 앱, 공항→시내, 식당, 모바일 결제, 환전, 와이파이) 안에서만 답하도록 지시해 지어낸 정보를 줄였습니다.
+- **형식 고정:** 모든 AI 응답을 JSON 스키마로 받아 화면이 깨지지 않습니다.
+- **무료 등급 대응:**
+  - 생각 단계를 최소로 설정해 응답 속도를 높였습니다 (평균 약 7초).
+  - 서버가 바쁘거나(503) 한도에 걸리면(429) 두 모델을 번갈아 최대 약 1분 40초까지 재시도합니다. 화면에는 "1~2분 걸릴 수 있어요" 안내가 표시됩니다.
+  - 응답의 `_debug` 항목에 시도별 모델·결과·시간이 기록되어, 브라우저 개발자 도구에서 원인을 확인할 수 있습니다.
+- **AI를 꼭 필요한 곳에만 사용:** 체크리스트처럼 규칙으로 충분한 기능은 AI를 쓰지 않아 항상 즉시 동작합니다.
 
-## 고칠 곳
-- 여행 정보: `lib/knowledge.js` — **발표 전 공식 출처로 확인** 후 `LAST_CHECKED` 날짜 수정
-- 자주 쓰는 질문 카드 (한국어): `public/help.js`의 `CARDS` / 뜻: `public/i18n/*.json`의 `card.*`
-- 직원 빠른 답 버튼: `public/common.js`의 `STAFF_REPLIES` / 뜻: `staff.*`
-- 언어 추가: `public/i18n/<코드>.json` 추가 + `common.js`의 `LANGS`에 한 줄
+## 배포 방법 (GitHub → Vercel)
 
-## API가 안 될 때 (발표 대비)
-- 채팅의 빠른 질문 4개와 첫날 순서는 저장된 예시 답변을 "sample answer" 표시와 함께 보여줌
-- 자주 쓰는 질문 카드와 직원 빠른 답 버튼은 AI 없이 항상 동작
+1. GitHub에 새 저장소를 만들고 `api`, `lib`, `public` 폴더와 `package.json`, `vercel.json`, `README.md`, `.gitignore`를 **폴더째** 올립니다.
+2. Vercel → **Add New → Project** → 저장소 Import
+   - Application Preset: **Other**
+   - Build and Output Settings → Output Directory: **`public`**
+   - Environment Variables: Key **`GEMINI_API_KEY`**, Value에 Google AI Studio(https://aistudio.google.com)에서 발급한 키
+3. **Deploy** → 이후 GitHub에서 파일을 고치면 자동으로 다시 배포됩니다.
+4. 환경변수를 추가·변경한 뒤에는 **Deployments → Redeploy**를 해야 적용됩니다.
 
-## 음성
-- 브라우저 내장 음성 인식 사용 (Chrome, iOS Safari). 지원 안 되면 🎤 버튼이 숨겨지고 텍스트 입력만 보임
-- HTTPS에서만 마이크 사용 가능 (Vercel 주소는 HTTPS)
-- 대화 내용은 저장하지 않음
+선택 환경변수: `GEMINI_MODEL`(기본 모델 변경), `GEMINI_FALLBACK_MODEL`(예비 모델 변경)
+
+## 수정할 곳
+
+| 바꾸고 싶은 것 | 파일 |
+|---|---|
+| 화면 문구 | `public/i18n/<언어>.json` (예: `ko.json`) |
+| 디자인 (색, 글자, 여백) | `public/style.css` |
+| 체크리스트 항목·규칙 | `public/firstday.js`의 `basicChecklist()` + 문구 `ck.*` |
+| 자주 쓰는 질문 카드 | `public/help.js`의 `CARDS` + 뜻 `card.*` |
+| 직원 빠른 답 버튼 | `public/common.js`의 `STAFF_REPLIES` + 뜻 `staff.*` |
+| AI가 참고하는 여행 정보 | `lib/knowledge.js` (공식 출처 확인 후 `LAST_CHECKED` 날짜 수정) |
+| 언어 추가 | `public/i18n/<코드>.json` 추가 + `public/common.js`의 `LANGS`에 한 줄 |
+
+## 개인정보·보안
+
+- 회원가입이 없고, 대화 내용을 저장하지 않습니다 (페이지를 닫으면 사라짐).
+- Gemini 무료 등급에서는 입력 내용이 Google 서비스 개선에 사용될 수 있어, 개인정보를 입력하지 않도록 안내합니다.
+- API 키는 Vercel 환경변수에만 있고, 화면 코드나 GitHub에는 포함되지 않습니다.
+- 마이크(음성 입력)는 HTTPS에서만 동작합니다 (Vercel 주소는 HTTPS).
+
+## 한계와 향후 계획
+
+| 한계 | 향후 계획 |
+|---|---|
+| 무료 AI 등급이라 혼잡 시 느리거나 사용량 소진 시 AI 기능 중단 | 유료 등급 또는 대체 모델 도입, 자주 묻는 질문 응답 저장 |
+| 인터넷이 없으면 사용 불가 | PWA 적용: 카드·체크리스트·긴급 전화번호 오프라인 제공, 홈 화면에 앱처럼 추가 |
+| 여행 정보가 일반 정보 중심 | 해외 카드 가능 가맹점, 지역별(부산·제주 등) 안내 추가 |
+| 화면 번역은 원어민 검수 전 | 언어별 원어민 검수, 외국인 여행자 사용성 테스트 |
+| 일부 브라우저에서 음성 인식 미지원 | 텍스트 입력·빠른 답 버튼 상시 제공 (적용 완료) |
+
+자세한 내용은 `Korea_SOS_PRD.pdf`(제품 요구사항 문서)를 참고하세요.
